@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دفتر المحل — برنامج حسابات لمحلك على الموبايل</title>
+<meta name="description" content="برنامج حسابات للمحلات المصرية: بيع سريع، مصاريف، أرباح، وديون العملاء. يتركب على الموبايل ويشتغل من غير إنترنت. ١٠٠ جنيه مرة واحدة.">
+<meta property="og:title" content="دفتر المحل — حسابات محلك في جيبك">
+<meta property="og:description" content="بيع بضغطة، مصاريف، أرباح، وديون العملاء. شغال من غير نت.">
+<meta name="theme-color" content="#0f6b4f">
+<link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;background:#f4f6f3;color:#16211b;font-size:17px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.hero{background:linear-gradient(160deg,#0f6b4f,#0a4b37);color:#fff;padding:38px 0 30px;text-align:center}
+.hero .logo{width:76px;height:76px;border-radius:18px;margin:0 auto 14px;display:block;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.hero h1{font-size:30px;margin:0 0 8px;font-weight:800;letter-spacing:-.5px}
+.hero p{margin:0 auto;max-width:520px;font-size:17px;opacity:.93}
+.cta{display:inline-block;background:#fff;color:#0f6b4f;font-weight:800;text-decoration:none;padding:15px 26px;border-radius:14px;margin:18px 6px 0;font-size:17px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.cta.alt{background:rgba(255,255,255,.14);color:#fff;box-shadow:none;border:2px solid rgba(255,255,255,.45)}
+.tiny{font-size:13px;opacity:.8;margin-top:12px}
+section{padding:26px 0}
+h2{font-size:22px;margin:0 0 6px}
+.sub{color:#5d6b63;margin:0 0 16px;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:560px){.grid{grid-template-columns:1fr 1fr}}
+.svc{background:#fff;border-radius:14px;padding:14px;box-shadow:0 1px 3px rgba(16,33,27,.07)}
+.svc h3{margin:0 0 4px;font-size:16px}
+.svc p{margin:0;color:#5d6b63;font-size:14px;line-height:1.55}
+.svc .ic{font-size:20px}
+.price{background:#fff;border-radius:18px;padding:20px;box-shadow:0 2px 10px rgba(16,33,27,.08);border:2px solid #0f6b4f}
+.amount{font-size:40px;font-weight:800;color:#0f6b4f;line-height:1}
+.amount small{font-size:17px;font-weight:700}
+.old{color:#8d9a92;text-decoration:line-through;font-size:16px;margin-right:8px}
+ul.ticks{list-style:none;padding:0;margin:14px 0 0}
+ul.ticks li{padding:7px 0 7px 0;border-bottom:1px solid #eef2ef;font-size:15.5px}
+ul.ticks li:before{content:"✓";color:#0f6b4f;font-weight:800;margin-left:8px}
+ul.no li:before{content:"✕";color:#c0392b}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:15px}
+th,td{padding:11px 10px;text-align:right;border-bottom:1px solid #eef2ef}
+th{background:#eaf2ed;color:#0f6b4f;font-size:14px}
+td.y{color:#0f6b4f;font-weight:800}
+td.n{color:#a0aba4}
+.steps{counter-reset:s}
+.step{background:#fff;border-radius:14px;padding:14px 14px 14px 14px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 1px 3px rgba(16,33,27,.06)}
+.step .n{background:#0f6b4f;color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;flex:0 0 auto}
+.step b{display:block}
+.step .m{color:#5d6b63;font-size:14.5px}
+.num{background:#eaf2ed;border:2px dashed #0f6b4f;border-radius:12px;padding:12px;text-align:center;font-size:24px;font-weight:800;letter-spacing:1px;margin:10px 0;color:#0f6b4f;direction:ltr}
+.faq{background:#fff;border-radius:14px;padding:4px 14px;box-shadow:0 1px 3px rgba(16,33,27,.06)}
+details{padding:12px 0;border-bottom:1px solid #eef2ef}
+details:last-child{border:0}
+summary{font-weight:700;cursor:pointer;font-size:15.5px}
+details p{margin:8px 0 0;color:#5d6b63;font-size:14.5px}
+footer{background:#0b1a14;color:#c8d6ce;padding:26px 0;font-size:14px;text-align:center}
+footer a{color:#8fd8b6}
+.wa{position:fixed;bottom:16px;left:16px;background:#25d366;color:#fff;text-decoration:none;font-weight:800;padding:13px 18px;border-radius:30px;box-shadow:0 6px 18px rgba(0,0,0,.2);font-size:15px;z-index:10}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <img class="logo" src="icon.png" alt="دفتر المحل">
+    <h1>دفتر المحل</h1>
+    <p>حسابات محلك كلها في الموبايل. تبيع بضغطة، تعرف كسبت كام النهاردة، وتعرف مين عليه فلوس.<br>بيشتغل من غير إنترنت خالص.</p>
+    <a class="cta" href="https://storysaqr-cmd.github.io/daftar/">جرّبه مجانًا</a>
+    <a class="cta alt" href="#price">السعر</a>
+    <div class="tiny">يفتح على طول من المتصفح، ويتثبّت على الشاشة الرئيسية زي أي تطبيق.</div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section>
+    <h2>ليه المحل محتاج ده؟</h2>
+    <p class="sub">لأن الدفتر الورقي بيضيع، والآلة الحاسبة مش بتفكّرك حاجة.</p>
+    <div class="grid">
+      <div class="svc"><div class="ic">⚡</div><h3>بيع بضغطة واحدة</h3><p>دوس على الصنف، حدّد الكمية، وخلاص. المبيعة اتسجلت بالسعر وبتكلفتها.</p></div>
+      <div class="svc"><div class="ic">💰</div><h3>ربحك الحقيقي</h3><p>بتسجّل سعر البيع وسعر الشراء، والبرنامج بيحسبلك كسبت كام في كل صنف.</p></div>
+      <div class="svc"><div class="ic">📊</div><h3>تقرير النهاردة والأسبوع والشهر</h3><p>مبيعات، مصاريف، وصافي في ثانية. تعرف الشهر رايح صح ولا لأ.</p></div>
+      <div class="svc"><div class="ic">📒</div><h3>ديون العملاء</h3><p>اللي خد بالآجل اتسجل باسمه. لما يدفع، سجّل الدفعة، والباقي بيتحسب لوحده.</p></div>
+      <div class="svc"><div class="ic">💸</div><h3>مصاريف المحل</h3><p>كهربا، إيجار، بضاعة، مواصلات. كل مصروف في مكانه، والربح بيطلع بعد المصاريف.</p></div>
+      <div class="svc"><div class="ic">📴</div><h3>من غير نت</h3><p>النت بيقطع في المحل؟ مش مشكلة. البرنامج شغال، وكل حاجة بتتحفظ على الموبايل.</p></div>
+      <div class="svc"><div class="ic">🔒</div><h3>بياناتك معاك</h3><p>مفيش حساب ولا سيرفر. البيانات على موبايلك، وبتعمل نسخة احتياطية بملف تحفظه.</p></div>
+      <div class="svc"><div class="ic">🇪🇬</div><h3>عربي بالمصري</h3><p>مفيش كلام محاسبين. كلام زي اللي بتقوله في المحل، وأزرار كبيرة تنفع بالإيد.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>المجاني والكامل</h2>
+    <p class="sub">جرّب المجاني الأول. لو عجبك، الكود بيفتح كل حاجة ويفضل معاك للأبد.</p>
+    <table>
+      <tr><th>الحاجة</th><th>مجاني</th><th>كامل</th></tr>
+      <tr><td>بيع سريع وتسجيل الأصناف</td><td class="y">✓ (٥ أصناف)</td><td class="y">✓ بلا حدود</td></tr>
+      <tr><td>مصاريف المحل</td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr><td>تقرير النهاردة</td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr><td>تقرير الأسبوع والشهر</td><td class="n">✕</td><td class="y">✓</td></tr>
+      <tr><td>ربح كل صنف بالتفصيل</td><td class="n">✕</td><td class="y">✓</td></tr>
+      <tr><td>ديون العملاء والتحصيل</td><td class="n">✕</td><td class="y">✓</td></tr>
+      <tr><td>نسخة احتياطية واسترجاع</td><td class="y">✓</td><td class="y">✓</td></tr>
+    </table>
+  </section>
+
+  <section id="price">
+    <h2>السعر</h2>
+    <p class="sub">دفعة واحدة، ومفيش اشتراك شهري ولا تجديد.</p>
+    <div class="price">
+      <div class="amount">١٠٠ <small>جنيه</small> <span class="old">١٥٠</span></div>
+      <div style="color:#5d6b63;font-size:15px;margin-top:6px">عرض أول ٥٠ محل. بعد كده السعر ١٥٠ جنيه.</div>
+      <ul class="ticks">
+        <li>النسخة الكاملة على جهاز واحد، مفتوحة للأبد.</li>
+        <li>أصناف بلا حدود، تقارير الأسبوع والشهر، ربح كل صنف، وديون العملاء.</li>
+        <li>نسخة احتياطية واسترجاع في أي وقت.</li>
+        <li>شرح وتركيب على الواتساب لو حبيت.</li>
+      </ul>
+      <a class="cta" style="background:#0f6b4f;color:#fff;display:block;text-align:center;margin-top:16px" href="https://wa.me/201552488196">اطلبه على واتساب</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>إزاي تشتريه؟</h2>
+    <p class="sub">٤ خطوات، ومش محتاج كارت ولا حساب بنك.</p>
+    <div class="steps">
+      <div class="step"><div class="n">١</div><div><b>جرّب النسخة المجانية</b><div class="m">افتح اللينك من موبايلك، وضيف من الشاشة الرئيسية «إضافة إلى الشاشة الرئيسية».</div></div></div>
+      <div class="step"><div class="n">٢</div><div><b>حوّل ١٠٠ جنيه فودافون كاش</b><div class="m">على الرقم ده:</div><div class="num">01060106203</div></div></div>
+      <div class="step"><div class="n">٣</div><div><b>ابعت صورة التحويل على واتساب</b><div class="m">على <a href="https://wa.me/201552488196">01552488196</a> — واكتب اسم محلك.</div></div></div>
+      <div class="step"><div class="n">٤</div><div><b>يوصلك كود التفعيل</b><div class="m">تكتبه في البرنامج من «الإعدادات ← عندي كود تفعيل»، والنسخة الكاملة تفتح على طول. الكود بيشتغل من غير نت.</div></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>أسئلة بتتكرر</h2>
+    <div class="faq">
+      <details><summary>محتاج إنترنت؟</summary><p>لأ. أول مرة بس تفتحه وأنت على نت عشان يتحمّل على الموبايل، وبعد كده يشتغل عادي والنت مقطوع.</p></details>
+      <details><summary>بياناتي بتروح فين؟</summary><p>على موبايلك بس. مفيش سيرفر ولا حساب، ومحدش يقدر يشوف مبيعاتك.</p></details>
+      <details><summary>لو غيّرت الموبايل؟</summary><p>من «الإعدادات ← نزّل نسخة احتياطية» بتطلع ملف فيه كل حاجة. تفتح البرنامج على الموبايل الجديد وترجّعه بالملف.</p></details>
+      <details><summary>لو مسحت التطبيق بالغلط؟</summary><p>البيانات بتمسح معاه، عشان كده اعمل نسخة احتياطية كل فترة واحفظها على الواتساب عندك.</p></details>
+      <details><summary>الكود بيشتغل على كام موبايل؟</summary><p>جهاز واحد. لو غيّرت الموبايل كلمنا على الواتساب ونظبطها.</p></details>
+      <details><summary>بينفع لمحل إيه؟</summary><p>أي محل بيبيع حاجات بالقطعة: بقالة، كشك، عطارة، موبايلات، ملابس، أدوات. وبيشتغل كمان لو بتشتغل من البيت.</p></details>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>دفتر المحل — حسابات المحلات المصرية</div>
+    <div style="margin-top:6px">واتساب: <a href="https://wa.me/201552488196">01552488196</a> · فودافون كاش: 01060106203</div>
+    <div style="margin-top:10px"><a href="https://storysaqr-cmd.github.io/daftar/">افتح البرنامج</a></div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/201552488196">واتساب</a>
+
+</body>
+</html>
